@@ -78,15 +78,15 @@ export function CyberPresentation() {
 
   // Slide wrapper component for consistent styling
   const SlideWrapper = ({ children, title }: { children: React.ReactNode; title?: string }) => (
-    <div className="min-h-screen bg-cyber-bg text-white overflow-hidden relative">
+    <div className="min-h-screen bg-cyber-bg text-white overflow-hidden relative pb-16">
       <div className="absolute inset-0 bg-gradient-to-br from-gray-900/50 via-blue-900/30 to-purple-900/50" />
-      <div className="relative z-10">
+      <div className="relative z-10 h-full">
         {title && (
           <motion.div
             initial={{ opacity: 0, y: -30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-center pt-8 pb-4"
+            className="text-center pt-6 pb-4"
           >
             <h2 className="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
               {title}
@@ -97,6 +97,7 @@ export function CyberPresentation() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.3 }}
+          className="h-full"
         >
           {children}
         </motion.div>

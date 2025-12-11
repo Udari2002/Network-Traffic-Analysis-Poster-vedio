@@ -31,36 +31,64 @@ export function NetworkTopology() {
         </defs>
 
         {/* Connections */}
-        {/* Router to Switch */}
-        <motion.path d="M 500 150 L 500 350" stroke="#334155" strokeWidth="2" fill="none" />
-        {/* Router to Attacker */}
-        <motion.path d="M 550 120 L 800 120" stroke="#334155" strokeWidth="2" fill="none" />
+        {/* Router to Switch - Main trunk */}
+        <motion.line x1="50%" y1="140" x2="50%" y2="330" 
+          stroke="#0099ff" strokeWidth="3" 
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 1, delay: 0.5 }}
+        />
+        
+        {/* Router to External/Internet */}
+        <motion.line x1="52%" y1="100" x2="78%" y2="100" 
+          stroke="#ff3333" strokeWidth="2" strokeDasharray="5,5"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 1, delay: 1 }}
+        />
 
         {/* Switch to PC1 */}
-        <motion.path d="M 450 400 L 200 500" stroke="#334155" strokeWidth="2" fill="none" />
+        <motion.line x1="45%" y1="380" x2="20%" y2="480" 
+          stroke="#0099ff" strokeWidth="2"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.8, delay: 1.5 }}
+        />
+        
         {/* Switch to PC2 */}
-        <motion.path d="M 500 420 L 400 550" stroke="#334155" strokeWidth="2" fill="none" />
+        <motion.line x1="48%" y1="400" x2="38%" y2="520" 
+          stroke="#0099ff" strokeWidth="2"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.8, delay: 1.7 }}
+        />
+        
         {/* Switch to Server */}
-        <motion.path d="M 550 400 L 800 500" stroke="#334155" strokeWidth="2" fill="none" />
+        <motion.line x1="55%" y1="380" x2="80%" y2="480" 
+          stroke="#39ff14" strokeWidth="2"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.8, delay: 1.9 }}
+        />
 
         {/* Animated Traffic Flows */}
-        {/* Normal Traffic: PC1 -> Switch -> Router -> Server */}
-        <motion.path d="M 200 500 L 450 400 L 500 350 L 500 150 L 500 350 L 550 400 L 800 500" stroke="url(#gradBlue)" strokeWidth="3" fill="none" strokeDasharray="10 20" animate={{
-        strokeDashoffset: [0, -200]
-      }} transition={{
-        duration: 2,
-        repeat: Infinity,
-        ease: 'linear'
-      }} opacity="0.6" />
+        {/* Normal Traffic: PC -> Switch -> Server */}
+        <motion.circle r="4" fill="#0099ff" opacity="0.8">
+          <animateMotion 
+            dur="3s" 
+            repeatCount="indefinite"
+            path="M 20% 480 L 45% 380 L 80% 480"
+          />
+        </motion.circle>
 
-        {/* Attack Traffic: Attacker -> Router -> Switch -> Server */}
-        <motion.path d="M 800 120 L 550 120 L 500 150 L 500 350 L 550 400 L 800 500" stroke="url(#gradRed)" strokeWidth="3" fill="none" strokeDasharray="15 15" animate={{
-        strokeDashoffset: [0, -300]
-      }} transition={{
-        duration: 1,
-        repeat: Infinity,
-        ease: 'linear'
-      }} opacity="0.4" />
+        {/* Attack Traffic: Attacker -> Router -> Switch */}
+        <motion.circle r="6" fill="#ff3333" opacity="0.6">
+          <animateMotion 
+            dur="2s" 
+            repeatCount="indefinite"
+            path="M 78% 100 L 52% 100 L 50% 140 L 50% 330"
+          />
+        </motion.circle>
       </svg>
 
       {/* Nodes Layer */}
@@ -75,11 +103,13 @@ export function NetworkTopology() {
         }} className="bg-cyber-bg p-4 rounded-full border-2 border-neon-blue">
             <RouterIcon size={48} className="text-neon-blue" />
           </motion.div>
-          <div className="mt-2 text-center bg-cyber-bg/90 p-2 rounded border border-neon-blue/30">
-            <p className="font-bold text-white">Core Router</p>
-            <p className="font-mono text-xs text-neon-blue">Gi0/0.10 .10.1</p>
-            <p className="font-mono text-xs text-neon-green">Gi0/0.20 .20.1</p>
-            <p className="font-mono text-xs text-neon-red">Gi0/1 .30.1</p>
+          <div className="mt-2 text-center bg-cyber-bg/90 px-3 py-2 rounded border border-neon-blue/30 min-w-[120px]">
+            <p className="font-bold text-white text-sm">Core Router</p>
+            <div className="text-xs space-y-0.5 mt-1">
+              <p className="font-mono text-neon-blue">Gi0/0.10: 192.168.10.1</p>
+              <p className="font-mono text-neon-green">Gi0/0.20: 192.168.20.1</p>
+              <p className="font-mono text-neon-red">Gi0/1: 192.168.30.1</p>
+            </div>
           </div>
         </div>
 
@@ -103,11 +133,14 @@ export function NetworkTopology() {
         </div>
 
         {/* Switch */}
-        <div className="absolute top-[350px] left-1/2 -translate-x-1/2 flex flex-col items-center">
-          <div className="bg-cyber-bg p-3 rounded-lg border border-gray-500 w-32 flex justify-center">
+        <div className="absolute top-[330px] left-1/2 -translate-x-1/2 flex flex-col items-center">
+          <div className="bg-cyber-bg p-4 rounded-lg border-2 border-gray-400 w-28 h-20 flex items-center justify-center">
             <Network size={32} className="text-gray-300" />
           </div>
-          <p className="mt-1 text-sm text-gray-400">Distribution Switch</p>
+          <div className="mt-2 text-center bg-cyber-bg/90 px-2 py-1 rounded border border-gray-400/30">
+            <p className="text-sm text-gray-300 font-semibold">Distribution Switch</p>
+            <p className="text-xs text-gray-400">Layer 2/3</p>
+          </div>
         </div>
 
         {/* User PC 1 */}

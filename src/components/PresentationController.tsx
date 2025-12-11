@@ -169,35 +169,35 @@ export function PresentationController({
             initial={{ opacity: 0, y: 100 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 100 }}
-            className="fixed bottom-4 left-1/2 transform -translate-x-1/2 z-50"
+            className="fixed bottom-2 left-1/2 transform -translate-x-1/2 z-50 max-w-4xl"
           >
-            <div className="bg-black/70 backdrop-blur-lg rounded-lg p-4 flex items-center gap-4 border border-white/10">
+            <div className="bg-black/80 backdrop-blur-lg rounded-lg px-3 py-2 flex items-center gap-3 border border-white/20 shadow-2xl">
               {/* Current Slide Duration Display */}
-              <div className="flex items-center gap-2 text-white/70 text-sm">
-                <Clock size={16} />
+              <div className="flex items-center gap-2 text-white/70 text-xs">
+                <Clock size={14} />
                 <span>{(getCurrentSlideDuration() / 1000)}s</span>
               </div>
 
               {/* Loop Toggle */}
               <button
                 onClick={() => setIsLooping(!isLooping)}
-                className={`flex items-center gap-2 text-sm px-3 py-1 rounded transition-colors ${
+                className={`flex items-center gap-1 text-xs px-2 py-1 rounded transition-colors ${
                   isLooping 
                     ? 'bg-cyan-600 text-white' 
                     : 'text-white/70 hover:text-white border border-white/20 hover:border-white/40'
                 }`}
               >
-                <Repeat size={16} />
-                Loop
+                <Repeat size={12} />
+                <span className="hidden sm:inline">Loop</span>
               </button>
 
               {/* Speed Control */}
-              <div className="flex items-center gap-2 text-white/70 text-sm">
-                <Settings size={16} />
+              <div className="flex items-center gap-2 text-white/70 text-xs">
+                <Settings size={14} />
                 <select
                   value={speed}
                   onChange={(e) => setSpeed(Number(e.target.value))}
-                  className="bg-transparent border border-white/20 rounded px-2 py-1 text-white text-sm focus:outline-none focus:border-cyan-400"
+                  className="bg-transparent border border-white/20 rounded px-1 py-1 text-white text-xs focus:outline-none focus:border-cyan-400"
                 >
                   <option value={10000} className="bg-gray-800">10s</option>
                   <option value={15000} className="bg-gray-800">15s</option>
@@ -211,30 +211,30 @@ export function PresentationController({
               {/* Main Controls */}
               <button
                 onClick={prevSlide}
-                className="text-white/70 hover:text-white transition-colors p-2 hover:bg-white/10 rounded"
+                className="text-white/70 hover:text-white transition-colors p-1.5 hover:bg-white/10 rounded"
               >
-                <SkipBack size={20} />
+                <SkipBack size={16} />
               </button>
 
               <button
                 onClick={togglePlay}
-                className="text-white bg-cyan-600 hover:bg-cyan-500 transition-colors p-3 rounded-full"
+                className="text-white bg-cyan-600 hover:bg-cyan-500 transition-colors p-2 rounded-full"
               >
-                {isPlaying ? <Pause size={20} /> : <Play size={20} />}
+                {isPlaying ? <Pause size={16} /> : <Play size={16} />}
               </button>
 
               <button
                 onClick={nextSlide}
-                className="text-white/70 hover:text-white transition-colors p-2 hover:bg-white/10 rounded"
+                className="text-white/70 hover:text-white transition-colors p-1.5 hover:bg-white/10 rounded"
               >
-                <SkipForward size={20} />
+                <SkipForward size={16} />
               </button>
 
               <button
                 onClick={restart}
-                className="text-white/70 hover:text-white transition-colors p-2 hover:bg-white/10 rounded"
+                className="text-white/70 hover:text-white transition-colors p-1.5 hover:bg-white/10 rounded"
               >
-                <RotateCcw size={20} />
+                <RotateCcw size={16} />
               </button>
             </div>
           </motion.div>
@@ -242,14 +242,14 @@ export function PresentationController({
       </AnimatePresence>
 
       {/* Slide Navigation */}
-      <div className="fixed bottom-20 left-1/2 transform -translate-x-1/2 z-40 flex gap-2">
+      <div className="fixed bottom-12 left-1/2 transform -translate-x-1/2 z-40 flex gap-2">
         {slides.map((_, index) => (
           <button
             key={index}
             onClick={() => goToSlide(index)}
             className={`w-2 h-2 rounded-full transition-all duration-300 ${
               index === currentSlide 
-                ? 'bg-cyan-400 w-8' 
+                ? 'bg-cyan-400 w-6' 
                 : 'bg-white/30 hover:bg-white/50'
             }`}
           />
@@ -257,14 +257,14 @@ export function PresentationController({
       </div>
 
       {/* Instructions */}
-      <div className="fixed bottom-4 right-4 text-white/50 text-xs z-40 bg-black/30 p-3 rounded">
-        <div className="mb-1 text-white/70 font-semibold">Controls:</div>
-        <div>Space: Play/Pause</div>
-        <div>← →: Navigate</div>
-        <div>R: Restart</div>
-        <div>ESC: Toggle Controls</div>
-        <div className="mt-2 text-white/40">
-          {isLooping ? '🔄 Looping enabled' : '⏹️ Single playthrough'}
+      <div className="fixed bottom-2 right-2 text-white/50 text-xs z-40 bg-black/50 p-2 rounded max-w-32">
+        <div className="mb-1 text-white/70 font-semibold text-xs">Controls:</div>
+        <div className="text-xs">Space: Play/Pause</div>
+        <div className="text-xs">← →: Navigate</div>
+        <div className="text-xs">R: Restart</div>
+        <div className="text-xs">ESC: Toggle UI</div>
+        <div className="mt-1 text-white/40 text-xs">
+          {isLooping ? '🔄 Loop' : '⏹️ Once'}
         </div>
       </div>
     </div>
